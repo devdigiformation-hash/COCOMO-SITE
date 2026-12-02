@@ -3,7 +3,7 @@
 **Build Command:** `tsc -b && vite build` (Vite v6.4.6, 0 errors)  
 **Test Date:** 2026-12-02  
 **Test Environment:** Headless Chromium (Playwright) with WebGL enabled (`ANGLE / SwiftShader`) serving the production `dist/` bundle over local HTTP.  
-**Result:** **30 / 30 automated assertions passed**, **0 console errors**, **0 uncaught page errors**, **0 failed HTTP requests**, **0 broken `<img>` tags**.
+**Result:** **31 / 31 automated assertions passed**, **0 console errors**, **0 uncaught page errors**, **0 failed HTTP requests**, **0 broken `<img>` tags**.
 
 ---
 

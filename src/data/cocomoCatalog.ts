@@ -186,10 +186,10 @@ export const COCOMO_VARIANTS: readonly CocomoVariant[] = [
       },
       {
         step: '02',
-        eyecatch: '360° Foil Silhouette',
+        eyecatch: '360° Foil Showcase',
         headline: 'FILLED SEGMENT PIONEER.',
-        body: 'Turn the crimped metallic pillow pouch cleanly in space—no fabricated back labels, just pure glossed foil curvature and crisp front artwork.',
-        badge: 'Clean Foil Reverse',
+        body: 'Watch the crimped metallic pillow pouch sweep through a full 360° turn—showing sculpted foil curvature with zero fabricated back labels.',
+        badge: '360° Orbit',
       },
       {
         step: '03',
@@ -336,10 +336,10 @@ export const COCOMO_VARIANTS: readonly CocomoVariant[] = [
       },
       {
         step: '02',
-        eyecatch: '360° Foil Silhouette',
+        eyecatch: '360° Foil Showcase',
         headline: 'LIGHTER. CREAMIER. PLAYFUL.',
-        body: 'Catch the subtle gloss across the sky-blue pillow pack as it sweeps through 3D space with an uncluttered metallic foil reverse.',
-        badge: 'Clean Foil Reverse',
+        body: 'Catch the subtle gloss across the sky-blue pillow pack as it sweeps through a full 360° turn with an uncluttered metallic foil reverse.',
+        badge: '360° Orbit',
       },
       {
         step: '03',
@@ -406,10 +406,10 @@ export const COCOMO_VARIANTS: readonly CocomoVariant[] = [
       },
       {
         step: '02',
-        eyecatch: '360° Foil Silhouette',
+        eyecatch: '360° Foil Showcase',
         headline: 'UNAPOLOGETICALLY BRIGHT.',
-        body: 'The puffed pillow-pack catches crisp highlights across its crimped top and bottom seals, turning smoothly with zero invented label text.',
-        badge: 'Clean Foil Reverse',
+        body: 'The puffed pillow-pack catches crisp highlights across its crimped top and bottom seals during a smooth 360° spin with zero invented label text.',
+        badge: '360° Orbit',
       },
       {
         step: '03',
@@ -476,10 +476,10 @@ export const COCOMO_VARIANTS: readonly CocomoVariant[] = [
       },
       {
         step: '02',
-        eyecatch: '360° Foil Silhouette',
+        eyecatch: '360° Foil Showcase',
         headline: 'BOLD FROM EVERY ANGLE.',
-        body: 'Sculpted pillow geometry highlights the serrated crimped edges and bright orange sheen with an honest, clean foil back.',
-        badge: 'Clean Foil Reverse',
+        body: 'Sculpted pillow geometry highlights the serrated crimped edges and bright orange sheen through a smooth 360° showcase orbit.',
+        badge: '360° Orbit',
       },
       {
         step: '03',

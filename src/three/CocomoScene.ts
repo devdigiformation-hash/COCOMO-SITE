@@ -613,7 +613,7 @@ export class CocomoScene {
       );
       const hScale = heroScale;
 
-      // 2. Story state (pinned 4-beat trajectory with deterministic 180° flips)
+      // 2. Story state (pinned 4-beat trajectory with crisp inter-step flips)
       const storyXDesktop = Math.min(2.15, worldWidth * 0.23);
       const storyX = isPortrait ? 0 : storyXDesktop;
       const storyY = isShortLandscape ? 0.06 : isPortrait ? 1.24 : 0.06;
@@ -622,38 +622,84 @@ export class CocomoScene {
       let sX = storyX;
       let sY = storyY + (this.reducedMotion ? 0 : Math.sin(elapsed * 1.5) * 0.035);
       let sZ = 0.25;
-      let sRotY = -0.28;
+      let sRotY = -0.26;
       let sRotX = 0.06;
       let sRotZ = -0.04;
 
-      if (storyProgress < 0.24) {
-        // Beat 1: Crisp front showcase angle
-        const t = easeInOutCubic(storyProgress / 0.24);
-        sRotY = lerp(-0.18, -0.32, t);
-        sRotX = lerp(0.04, 0.08, t);
-      } else if (storyProgress < 0.50) {
-        // Beat 2: Smooth 180° flip to back (authentic back or clean foil back)
-        const t = easeInOutCubic((storyProgress - 0.24) / 0.26);
-        sRotY = lerp(-0.32, Math.PI - 0.14, t);
-        sRotX = lerp(0.08, 0.03, t);
-        sRotZ = lerp(-0.04, 0.03, t);
-        sZ = lerp(0.25, 0.42, Math.sin(t * Math.PI));
-      } else if (storyProgress < 0.76) {
-        // Beat 3: Smooth 180° flip back to crisp front (2*PI)
-        const t = easeInOutCubic((storyProgress - 0.50) / 0.26);
-        sRotY = lerp(Math.PI - 0.14, Math.PI * 2 - 0.24, t);
-        sRotX = lerp(0.03, 0.07, t);
-        sRotZ = lerp(0.03, -0.04, t);
-        sZ = lerp(0.25, 0.42, Math.sin(t * Math.PI));
+      if (rig.variant.hasAuthenticBack) {
+        // SKUs with real photographed backs (Triple Chocolate, Nutty Choc):
+        // Hold front on Step 01, flip smoothly onto authentic back during Step 02,
+        // flip cleanly back to FRONT before Step 03 begins!
+        if (storyProgress < 0.18) {
+          const t = easeInOutCubic(storyProgress / 0.18);
+          sRotY = lerp(-0.16, -0.3, t);
+          sRotX = lerp(0.04, 0.07, t);
+        } else if (storyProgress < 0.30) {
+          // Transition 1 -> 2: smooth 180deg flip to real back
+          const t = easeInOutCubic((storyProgress - 0.18) / 0.12);
+          sRotY = lerp(-0.3, Math.PI - 0.14, t);
+          sRotX = lerp(0.07, 0.03, t);
+          sRotZ = lerp(-0.04, 0.03, t);
+          sZ = lerp(0.25, 0.42, Math.sin(t * Math.PI));
+        } else if (storyProgress < 0.44) {
+          // Hold Step 02 cleanly on authentic back label
+          const t = easeInOutCubic((storyProgress - 0.30) / 0.14);
+          sRotY = lerp(Math.PI - 0.14, Math.PI + 0.14, t);
+          sRotX = 0.03;
+          sRotZ = lerp(0.03, -0.02, t);
+        } else if (storyProgress < 0.55) {
+          // Transition 2 -> 3: smooth 180deg flip back to FRONT
+          const t = easeInOutCubic((storyProgress - 0.44) / 0.11);
+          sRotY = lerp(Math.PI + 0.14, Math.PI * 2 - 0.24, t);
+          sRotX = lerp(0.03, 0.07, t);
+          sRotZ = lerp(-0.02, -0.04, t);
+          sZ = lerp(0.25, 0.42, Math.sin(t * Math.PI));
+        } else if (storyProgress < 0.76) {
+          // Hold Step 03 cleanly on FRONT artwork
+          const t = easeInOutCubic((storyProgress - 0.55) / 0.21);
+          sRotY = lerp(Math.PI * 2 - 0.24, Math.PI * 2 + 0.22, t);
+          sRotX = lerp(0.07, 0.05, t);
+          sRotZ = lerp(-0.04, 0.03, t);
+        } else {
+          // Step 04: glide to center ready for particle burst
+          const t = easeInOutCubic((storyProgress - 0.76) / 0.24);
+          sX = lerp(storyX, 0, t);
+          sY = lerp(storyY, 0, t);
+          sZ = lerp(0.25, 0.1, t);
+          sRotY = lerp(Math.PI * 2 + 0.22, Math.PI * 2 + 0.14, t);
+          sRotX = lerp(0.05, 0.04, t);
+          sRotZ = lerp(0.03, 0, t);
+        }
       } else {
-        // Beat 4: Glide toward center ready for biscuit particle burst
-        const t = easeInOutCubic((storyProgress - 0.76) / 0.24);
-        sX = lerp(storyX, 0, t);
-        sY = lerp(storyY, 0, t);
-        sZ = lerp(0.25, 0.1, t);
-        sRotY = lerp(Math.PI * 2 - 0.24, Math.PI * 2 + 0.14, t);
-        sRotX = lerp(0.07, 0.04, t);
-        sRotZ = lerp(-0.04, 0, t);
+        // Front-only official variants (Double Chocolate, Milk, Strawberry, Orange):
+        // Smooth continuous 360deg showcase spin across Step 02 so neutral foil only sweeps in motion
+        // and never parks blank-side-out during Step 02 or Step 03!
+        if (storyProgress < 0.20) {
+          const t = easeInOutCubic(storyProgress / 0.20);
+          sRotY = lerp(-0.16, -0.34, t);
+          sRotX = lerp(0.04, 0.07, t);
+        } else if (storyProgress < 0.48) {
+          const t = easeInOutCubic((storyProgress - 0.20) / 0.28);
+          sRotY = lerp(-0.34, Math.PI * 2 - 0.26, t);
+          sRotX = lerp(0.07, 0.05, t);
+          sRotZ = Math.sin(t * Math.PI * 2) * 0.05;
+          sZ = lerp(0.25, 0.42, Math.sin(t * Math.PI));
+        } else if (storyProgress < 0.76) {
+          // Step 03: crisp front 3/4 showcase angle
+          const t = easeInOutCubic((storyProgress - 0.48) / 0.28);
+          sRotY = lerp(Math.PI * 2 - 0.26, Math.PI * 2 + 0.24, t);
+          sRotX = lerp(0.05, 0.07, t);
+          sRotZ = lerp(-0.03, 0.03, t);
+        } else {
+          // Step 04: glide to center ready for particle burst
+          const t = easeInOutCubic((storyProgress - 0.76) / 0.24);
+          sX = lerp(storyX, 0, t);
+          sY = lerp(storyY, 0, t);
+          sZ = lerp(0.25, 0.1, t);
+          sRotY = lerp(Math.PI * 2 + 0.24, Math.PI * 2 + 0.14, t);
+          sRotX = lerp(0.07, 0.04, t);
+          sRotZ = lerp(0.03, 0, t);
+        }
       }
 
       // 3. Passage state (one-time spin through biscuit/chocolate particle burst)
